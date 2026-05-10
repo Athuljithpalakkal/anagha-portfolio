@@ -457,7 +457,7 @@ export default function Page() {
               <p className="section-copy">Performance snapshots from lead generation campaigns.</p>
             </div>
             {!isMobile && (
-              <div className="campaign-tabs" role="tablist" aria-label="Campaign tabs" data-reveal>
+              <div className="campaign-tabs" role="tablist" aria-label="Campaign tabs">
                 {campaigns.map((item) => (
                   <button
                     key={item.id}
@@ -478,7 +478,6 @@ export default function Page() {
                 className={`card campaign-panel ${activeCampaign === item.id || isMobile ? "is-active" : ""}`}
                 data-tab-panel={item.id}
                 hidden={!isMobile && activeCampaign !== item.id}
-                data-reveal
               >
                 <div className="metric-grid">
                   {item.metrics.map((metric) => (
