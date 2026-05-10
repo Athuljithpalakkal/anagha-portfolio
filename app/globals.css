@@ -1543,7 +1543,8 @@ svg {
 
   .nav-links {
     width: 100%;
-    overflow-x: auto;
+    overflow-x: visible;
+    flex-wrap: wrap;
     scrollbar-width: none;
     border-radius: 0.72rem;
     padding: 0.25rem;
@@ -1556,6 +1557,7 @@ svg {
   .nav-links li {
     animation: none;
     opacity: 1;
+    flex: 0 0 auto;
   }
 
   .nav-links a {
@@ -1621,6 +1623,10 @@ svg {
 
   .contact-card .button-row .button {
     flex: 1 1 100%;
+  }
+
+  .campaign-panel + .campaign-panel {
+    margin-top: 0.7rem;
   }
 
   .theme-toggle {

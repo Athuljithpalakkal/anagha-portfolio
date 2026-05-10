@@ -199,9 +199,19 @@ const education = [
 
 export default function Page() {
   const [theme, setTheme] = useState<"light" | "dark">("light");
+  const [isMobile, setIsMobile] = useState(false);
   const [activeNavHref, setActiveNavHref] = useState("#top");
   const [activeCampaign, setActiveCampaign] = useState(campaigns[0].id);
   const currentYear = useMemo(() => new Date().getFullYear(), []);
+
+  useEffect(() => {
+    const media = window.matchMedia("(max-width: 760px)");
+    const syncMobile = () => setIsMobile(media.matches);
+
+    syncMobile();
+    media.addEventListener("change", syncMobile);
+    return () => media.removeEventListener("change", syncMobile);
+  }, []);
 
   useEffect(() => {
     const key = "portfolio-theme";
@@ -446,26 +456,28 @@ export default function Page() {
               <h2 className="section-title">Campaign Results</h2>
               <p className="section-copy">Performance snapshots from lead generation campaigns.</p>
             </div>
-            <div className="campaign-tabs" role="tablist" aria-label="Campaign tabs" data-reveal>
-              {campaigns.map((item) => (
-                <button
-                  key={item.id}
-                  type="button"
-                  className={`tab-button ${activeCampaign === item.id ? "is-active" : ""}`}
-                  data-tab-button={item.id}
-                  aria-selected={activeCampaign === item.id}
-                  onClick={() => setActiveCampaign(item.id)}
-                >
-                  {item.title}
-                </button>
-              ))}
-            </div>
+            {!isMobile && (
+              <div className="campaign-tabs" role="tablist" aria-label="Campaign tabs" data-reveal>
+                {campaigns.map((item) => (
+                  <button
+                    key={item.id}
+                    type="button"
+                    className={`tab-button ${activeCampaign === item.id ? "is-active" : ""}`}
+                    data-tab-button={item.id}
+                    aria-selected={activeCampaign === item.id}
+                    onClick={() => setActiveCampaign(item.id)}
+                  >
+                    {item.title}
+                  </button>
+                ))}
+              </div>
+            )}
             {campaigns.map((item) => (
               <article
                 key={item.id}
-                className={`card campaign-panel ${activeCampaign === item.id ? "is-active" : ""}`}
+                className={`card campaign-panel ${activeCampaign === item.id || isMobile ? "is-active" : ""}`}
                 data-tab-panel={item.id}
-                hidden={activeCampaign !== item.id}
+                hidden={!isMobile && activeCampaign !== item.id}
                 data-reveal
               >
                 <div className="metric-grid">
